@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perch · A calm companion for your day</title>
+<meta name="description" content="Your day as one long branch. A paper crane hops along it with you and leaves one gentle note at a time.">
+<meta name="theme-color" content="#101a2e">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="orb"></i><div class="stars" id="stars"></div></div>
+<header class="bar">
+  <span class="mark">perch</span>
+  <p class="when" id="when"></p>
+  <button id="focus" class="ghost" aria-pressed="false">Focus</button>
+</header>
+
+<main>
+  <section class="scene" id="scene" aria-label="Today, as a branch">
+    <div class="track" id="track">
+      <svg class="branch" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-10 64 C 120 40, 240 86, 380 62 S 640 44, 760 66 S 930 80, 1010 58" fill="none" stroke="#3b2a1e" stroke-width="12" stroke-linecap="round"/>
+        <path d="M-10 64 C 120 40, 240 86, 380 62 S 640 44, 760 66 S 930 80, 1010 58" fill="none" stroke="#5c4330" stroke-width="4" stroke-linecap="round" transform="translate(0,-3)"/>
+        <path d="M200 66 q20 -40 46 -36 q-14 26 -46 36z M520 54 q24 -36 50 -28 q-18 24 -50 28z M860 70 q-10 -40 22 -50 q2 30 -22 50z" fill="#2f4a3a"/>
+      </svg>
+      <ol id="today" class="today" aria-label="Today"></ol>
+      <div class="bird" id="bird">
+        <p class="clock" id="clock"><span id="hh"></span><span class="colon">:</span><span id="mm"></span> <small id="ap"></small></p>
+        <svg id="crane" class="crane" viewBox="0 0 220 160" role="img" aria-label="A small paper crane perched on the window">
+      <defs>
+        <linearGradient id="pg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#cfc6b3"/></linearGradient>
+        <linearGradient id="pg2" x1="1" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9e1cf"/><stop offset="1" stop-color="#a99f8a"/></linearGradient>
+      </defs>
+      <ellipse cx="110" cy="152" rx="60" ry="5" fill="#ffffff10"/>
+      <g id="body" class="body">
+        <polygon points="40,118 110,96 120,138" fill="url(#pg2)"/>
+        <polygon points="110,96 172,120 120,138" fill="url(#pg)"/>
+        <g id="wingL" class="wing wl"><polygon points="84,104 120,100 62,40" fill="url(#pg)"/><polygon points="84,104 62,40 70,92" fill="#bdb39f"/></g>
+        <g id="wingR" class="wing wr"><polygon points="120,100 140,108 150,46" fill="#d9d0bd"/></g>
+        <polygon points="40,118 18,100 52,112" fill="#e9e1cf"/>
+        <g id="head" class="head">
+          <polygon points="160,116 176,64 168,118" fill="url(#pg2)"/>
+          <polygon points="176,64 200,74 178,70" fill="#f2b33d"/>
+          <circle id="eye" cx="179" cy="68" r="1.8" fill="#111"/>
+        </g>
+        <line x1="104" y1="138" x2="102" y2="152" stroke="#8d8573" stroke-width="2"/>
+        <line x1="118" y1="138" x2="120" y2="152" stroke="#8d8573" stroke-width="2"/>
+      </g>
+    </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="note dim-in-focus" aria-label="A note from the crane">
+    <p class="lbl" id="next-lbl">Next</p>
+    <p class="next-t"><span id="next-t"></span> <span class="next-s" id="next-s"></span></p>
+    <p class="nudge" id="nudge" aria-live="polite"></p>
+    <div class="pills" id="pills">
+      <button data-a="ok" class="pill ink">Got it</button>
+      <button data-a="later" class="pill">Later</button>
+      <button data-a="quiet" class="pill">Quiet for 30 min</button>
+    </div>
+    <p class="waiting" id="waiting"></p>
+  </section>
+
+  <section class="pocket dim-in-focus" aria-label="Reminders">
+    <div class="rem-head"><h2 class="lbl">In your pocket</h2><button id="add" class="tiny">+ slip</button></div>
+    <ul id="rems" class="rems"></ul>
+    <form id="add-form" class="add-form" hidden><label class="sr" for="add-in">New reminder</label><input id="add-in" maxlength="40" placeholder="Remind me to…" autocomplete="off"></form>
+  </section>
+  <p class="speech" id="speech" hidden></p>
+  <span hidden id="next-card"></span>
+</main>
+<footer class="foot dim-in-focus">Perch · portfolio demo · the day is generated around your clock · nothing leaves your browser</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
